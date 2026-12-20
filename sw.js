@@ -1,4 +1,4 @@
-const CACHE_NAME = "planets-collide-v8";
+const CACHE_NAME = "planets-collide-v9";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

@@ -185,19 +185,6 @@ body.modal-open {
   min-width: 0;
 }
 
-.vice-kicker {
-  display: inline-block;
-  font-size: 0.64rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ffe082;
-  background: rgba(15, 9, 28, 0.44);
-  padding: 3px 9px;
-  border-radius: 999px;
-  margin-bottom: 6px;
-}
-
 .header-text h1 {
   font-size: 1.78rem;
   font-weight: 900;
