@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Planets Collide</title>
+  <meta name="description" content="Private, on-device 3-day Planets Collide workout tracker designed for iPhone Safari." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Planets Collide" />
+  <meta name="theme-color" content="#140e29" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fff4ee" media="(prefers-color-scheme: light)" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="vice-stripe" aria-hidden="true"></div>
+  <div class="app">
+    <header class="app-header">
+      <div class="header-text">
+        <div class="vice-kicker">VICE STRENGTH &middot; 3 SETS</div>
+        <h1>Planets Collide</h1>
+        <p class="subtitle">Stored on this iPhone &middot; 3 days/week</p>
+      </div>
+      <button type="button" class="icon-btn" id="settingsBtn" aria-label="Data, backup, and settings">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+          <circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"></circle>
+          <circle cx="15" cy="17" r="2.2" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <section class="stats-strip" aria-label="Progress Summary">
+      <div class="stat-cell">
+        <div class="stat-value" id="streakCount">0</div>
+        <div class="stat-label">Consecutive Weeks</div>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-cell">
+        <div class="stat-value" id="workoutsCount">0</div>
+        <div class="stat-label">Workouts Complete</div>
+      </div>
+    </section>
+
+    <nav class="day-tabs" id="dayTabs" aria-label="Workout Days">
+      <button type="button" class="tab" data-day="day1">
+        <span class="tab-day">Day 1</span>
+        <span class="tab-label">Session 1</span>
+        <span class="day-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="tab" data-day="day2">
+        <span class="tab-day">Day 2</span>
+        <span class="tab-label">Session 2</span>
+        <span class="day-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="tab" data-day="day3">
+        <span class="tab-day">Day 3</span>
+        <span class="tab-label">Session 3</span>
+        <span class="day-dot" aria-hidden="true"></span>
+      </button>
+    </nav>
+
+    <main id="workoutContainer" class="container"></main>
+
+    <div class="actions-bar" id="actionsBar" hidden>
+      <button type="button" class="btn-secondary-full" id="copyLogBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span>Copy Week Log</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="timer-dock" role="region" aria-label="Rest Timer">
+    <div class="timer-progress-track" aria-hidden="true">
+      <div class="timer-progress-fill" id="timerProgress"></div>
+    </div>
+    <div class="timer-dock-inner">
+      <div class="timer-readout">
+        <div class="timer-display" id="timerDisplay" aria-live="off">01:30</div>
+        <div class="timer-label" id="timerLabel">Rest</div>
+      </div>
+      <div class="timer-buttons">
+        <button type="button" class="timer-btn" id="btn60">60s</button>
+        <button type="button" class="timer-btn timer-btn-primary" id="btn90">90s</button>
+        <button type="button" class="timer-btn timer-btn-stop" id="btnStop" aria-label="Stop timer" disabled>Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="settingsTitle">Data &amp; Settings</h2>
+        <button type="button" class="sheet-close" id="closeSettingsBtn" aria-label="Close settings">Done</button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="privacy-callout">
+          <div class="privacy-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <strong>Private to your iPhone</strong>
+            <p>All logs stay in local Safari storage on this device. Nothing is uploaded to GitHub or any server.</p>
+          </div>
+        </div>
+
+        <p class="ios-tip">
+          <strong>Tip:</strong> In Safari, tap <strong>Share &rarr; Add to Home Screen</strong> for a full-screen app icon and permanent offline storage.
+        </p>
+
+        <div class="sheet-section">
+          <div class="sheet-section-title">Appearance</div>
+          <div class="segmented" role="group" aria-label="Theme appearance">
+            <button type="button" class="seg-btn" data-theme-choice="auto">Auto</button>
+            <button type="button" class="seg-btn" data-theme-choice="light">Light</button>
+            <button type="button" class="seg-btn" data-theme-choice="dark">Dark</button>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <div class="sheet-group">
+            <label class="switch-row" for="soundToggle">
+              <span>
+                <span class="switch-title">Timer Chime</span>
+                <span class="switch-subtitle">Play a soft two-tone alert when rest ends</span>
+              </span>
+              <input type="checkbox" id="soundToggle" class="ios-switch" />
+            </label>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <div class="sheet-section-title">Backup</div>
+          <div class="sheet-btn-stack">
+            <button type="button" class="btn-sheet" id="exportBtn">Export Backup (.json)</button>
+            <button type="button" class="btn-sheet" id="importBtn">Import Backup</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden />
+          </div>
+        </div>
+
+        <div class="sheet-section sheet-section-danger">
+          <button type="button" class="btn-danger" id="resetWeekBtn">Reset Current Week</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
