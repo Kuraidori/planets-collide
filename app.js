@@ -225,13 +225,36 @@ function saveHistory() {
   safeSetItem(HISTORY_KEY, JSON.stringify(history));
 }
 
+function isDayMarkedComplete(day) {
+  return Boolean(state[`done_${day}`]);
+}
+
+function updateCompleteButton() {
+  const btn = document.getElementById("completeWorkoutBtn");
+  const label = document.getElementById("completeWorkoutText");
+  if (!btn || !label) return;
+  const done = isDayMarkedComplete(currentDay);
+  btn.classList.toggle("completed", done);
+  btn.setAttribute("aria-pressed", String(done));
+  label.textContent = done ? "Workout Completed" : "Workout Complete";
+}
+
+function toggleDayComplete(day) {
+  const next = !isDayMarkedComplete(day);
+  if (next) {
+    state[`done_${day}`] = true;
+  } else {
+    delete state[`done_${day}`];
+  }
+  saveState();
+  updateCompleteButton();
+  updateDayDots();
+  syncCurrentWeekHistory();
+  showToast(next ? `${PLAN[day].title} complete!` : `${PLAN[day].title} unmarked`);
+}
+
 function dayIsCompleted(day) {
-  const info = PLAN[day];
-  if (!info) return false;
-  return info.exercises.some((ex) => {
-    const d = getExData(ex.id);
-    return SETS.some((s) => isSetLogged(d, s.key));
-  });
+  return isDayMarkedComplete(day);
 }
 
 function getCompletedDaysFromState() {
@@ -432,9 +455,10 @@ function renderDay() {
   container.innerHTML = html;
   bindDayEvents(container);
   updateDayDots();
-  const actionsBar = document.getElementById("actionsBar");
-  if (actionsBar) {
-    actionsBar.hidden = currentDay !== "day3";
+  updateCompleteButton();
+  const copyLogBtn = document.getElementById("copyLogBtn");
+  if (copyLogBtn) {
+    copyLogBtn.hidden = currentDay !== "day3";
   }
 }
 
@@ -603,6 +627,9 @@ function buildWeekLog() {
     });
     const note = getDayNotes(day).trim();
     if (note) parts.push(`[${note}]`);
+    if (isDayMarkedComplete(day)) {
+      parts.push(parts.length > 0 ? "✓" : "Completed ✓");
+    }
     if (parts.length > 0) lines.push(`${info.title.toUpperCase()}: ${parts.join(" | ")}`);
   });
   return lines.length > 1 ? lines.join("\n") : "No sessions logged yet this week.";
@@ -714,6 +741,10 @@ document.addEventListener("visibilitychange", () => {
       updateTimerUI();
     }
   }
+});
+
+document.getElementById("completeWorkoutBtn").addEventListener("click", () => {
+  toggleDayComplete(currentDay);
 });
 
 document.getElementById("copyLogBtn").addEventListener("click", async () => {
